@@ -1,0 +1,440 @@
+/* ============================================
+   Variables CSS pour une personnalisation facile
+   ============================================ */
+:root {
+    --primary-color: #1da1f2;
+    --primary-hover: #1a8cd8;
+    --secondary-color: #14171a;
+    --text-color: #14171a;
+    --text-muted: #657786;
+    --border-color: #e1e8ed;
+    --bg-light: #f7f9fa;
+    --bg-white: #ffffff;
+    --danger-color: #e0245e;
+    --success-color: #17bf63;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+/* ============================================
+   Style de base
+   ============================================ */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ============================================
+   Navigation
+   ============================================ */
+.navbar {
+    background-color: var(--bg-white) !important;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary-color) !important;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover {
+    color: var(--primary-hover) !important;
+    transform: scale(1.05);
+}
+
+.nav-link {
+    color: var(--text-color) !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem !important;
+    border-radius: 20px;
+    transition: var(--transition);
+    margin: 0 0.25rem;
+}
+
+.nav-link:hover {
+    background-color: rgba(29, 161, 242, 0.1);
+    color: var(--primary-color) !important;
+}
+
+.btn-link.nav-link {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* ============================================
+   Cartes (Posts)
+   ============================================ */
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    background-color: var(--bg-white);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card h5 {
+    color: var(--text-color);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.card small {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* ============================================
+   Avatars et profils
+   ============================================ */
+.rounded-circle {
+    border: 2px solid var(--border-color);
+    transition: var(--transition);
+    object-fit: cover;
+}
+
+.rounded-circle:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.d-flex.align-items-center strong {
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* Avatar avec initiale */
+.bg-primary,
+.bg-secondary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover)) !important;
+    box-shadow: 0 2px 8px rgba(29, 161, 242, 0.3);
+}
+
+/* ============================================
+   Boutons
+   ============================================ */
+.btn {
+    border-radius: 20px;
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(29, 161, 242, 0.4);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #14a855;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(23, 191, 99, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-outline-secondary {
+    color: var(--text-muted);
+    border: 2px solid var(--border-color);
+    background-color: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    border-color: var(--text-muted);
+}
+
+.btn-outline-danger {
+    color: var(--danger-color);
+    border: 2px solid var(--danger-color);
+    background-color: transparent;
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--danger-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 0.375rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* ============================================
+   Formulaires
+   ============================================ */
+form {
+    margin: 0;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea,
+select {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+label {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* ============================================
+   Pagination
+   ============================================ */
+.pagination {
+    margin-top: 2rem;
+}
+
+.page-link {
+    color: var(--primary-color);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    margin: 0 0.25rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.page-link:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.page-item.disabled .page-link {
+    background-color: var(--bg-light);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+/* ============================================
+   Titres
+   ============================================ */
+h2, h3, h4, h5 {
+    color: var(--text-color);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+/* ============================================
+   Section profil
+   ============================================ */
+.text-center.mb-4 {
+    background-color: var(--bg-white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem !important;
+}
+
+.text-center.mb-4 h2 {
+    border: none;
+    margin-top: 1rem;
+}
+
+.text-center.mb-4 p {
+    color: var(--text-muted);
+    margin: 0.5rem 0;
+}
+
+/* ============================================
+   Liste de commentaires
+   ============================================ */
+.list-group-item {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background-color: var(--bg-white);
+    transition: var(--transition);
+}
+
+.list-group-item:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateX(5px);
+}
+
+/* ============================================
+   Conteneur principal
+   ============================================ */
+.container {
+    max-width: 800px;
+    padding: 2rem 1rem;
+}
+
+/* ============================================
+   Espacement des commentaires
+   ============================================ */
+.d-flex.mb-2 {
+    padding: 1rem;
+    background-color: var(--bg-light);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.d-flex.mb-2:hover {
+    background-color: var(--bg-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.d-flex.mb-2 strong {
+    margin-right: 0.5rem;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem 0.5rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+    
+    .btn {
+        padding: 0.375rem 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* ============================================
+   États de focus accessibles
+   ============================================ */
+*:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   Amélioration des liens
+   ============================================ */
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* ============================================
+   Badge de compteur
+   ============================================ */
+.badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}

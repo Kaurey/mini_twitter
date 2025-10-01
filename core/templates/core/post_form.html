@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+{% block title %}Créer / Éditer Post{% endblock %}
+{% block content %}
+<h2>Créer / Éditer un post</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Valider</button>
+</form>
+{% endblock %}

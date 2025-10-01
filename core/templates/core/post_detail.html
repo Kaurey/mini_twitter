@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% block title %}Post{% endblock %}
+{% block content %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>{{ post.author.username }}</h5>
+        <p>{{ post.content }}</p>
+        {% if user == post.author %}
+            <a href="{% url 'post_edit' post.id %}" class="btn btn-sm btn-outline-secondary">Éditer</a>
+            <a href="{% url 'post_delete' post.id %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+        {% endif %}
+    </div>
+</div>
+
+<h4>Commentaires ({{ comments.count }})</h4>
+<ul class="list-group mb-3">
+    {% for comment in comments %}
+    <div class="d-flex mb-2">
+        <a href="{% url 'profile' post.author.username %}">
+            {% if post.author.profile.avatar %}
+                <img src="{{ post.author.profile.avatar.url }}" alt="{{ post.author.username }}" class="rounded-circle" width="40" height="40">
+            {% else %}
+                <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center"
+                    style="width:40px; height:40px; font-weight:bold; font-size:16px;">
+                    {{ post.author.username|first|upper }}
+                </div>
+            {% endif %}
+        </a>
+        <div>
+            <strong>{{ comment.author.username }}</strong> : {{ comment.content }}
+        </div>
+    </div>
+    {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+<h5>Ajouter un commentaire :</h5>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Commenter</button>
+</form>
+{% else %}
+<p><a href="{% url 'login' %}">Connectez-vous</a> pour commenter.</p>
+{% endif %}
+{% endblock %}

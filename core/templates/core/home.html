@@ -1,0 +1,73 @@
+{% extends 'core/base.html' %}
+{% block title %}Fil global{% endblock %}
+{% block content %}
+
+<h2>Fil global</h2>
+
+{% if user.is_authenticated %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>Créer un nouveau post</h5>
+        <form method="post" action="{% url 'home' %}">
+            {% csrf_token %}
+            {{ form.content }}
+            <button class="btn btn-success" type="submit">Publier</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% for post in posts %}
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex align-items-center mb-2">
+            <a href="{% url 'profile' post.author.username %}">
+                {% if post.author.profile.avatar %}
+                    <img src="{{ post.author.profile.avatar.url }}" alt="{{ post.author.username }}" class="rounded-circle me-2" width="40" height="40">
+                {% else %}
+                    <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-2"
+                        style="width:40px; height:40px; font-weight:bold; font-size:16px;">
+                        {{ post.author.username|first|upper }}
+                    </div>
+                {% endif %}
+            </a>
+            <strong>{{ post.author.username }}</strong>
+        </div>
+
+        <p>{{ post.content }}</p>
+
+        <p><small>{{ post.comments.count }} commentaire{% if post.comments.count > 1 %}s{% endif %}</small></p>
+
+        <a href="{% url 'post_detail' post.id %}" class="btn btn-sm btn-outline-primary">Voir</a>
+        {% if user == post.author %}
+            <a href="{% url 'post_edit' post.id %}" class="btn btn-sm btn-outline-secondary">Éditer</a>
+            <a href="{% url 'post_delete' post.id %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<p>Aucun post pour le moment.</p>
+{% endfor %}
+
+<!-- Pagination -->
+<nav aria-label="Pagination">
+    <ul class="pagination justify-content-center">
+        {% if posts.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ posts.previous_page_number }}">Précédent</a>
+        </li>
+        {% endif %}
+
+        <li class="page-item disabled">
+            <span class="page-link">Page {{ posts.number }} sur {{ posts.paginator.num_pages }}</span>
+        </li>
+
+        {% if posts.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ posts.next_page_number }}">Suivant</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+
+{% endblock %}
